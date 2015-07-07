@@ -1,15 +1,18 @@
 libodraw is a library to access to optical disc (split) RAW image files (bin/cue, iso/cue).
 
 Project information:
+
 * Status: alpha
 * Licence: LGPLv3+
 
 Planned:
+
 * Multi-threading support
 * Python 3 support
 
 For more information see:
+
 * [How to build from source](https://github.com/libyal/libodraw/wiki/Building)
 * [Downloads](https://github.com/libyal/libodraw/releases)
-* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSVUh3YzQ3c092Yms/)
+* [Documentation](https://github.com/libyal/libodraw/tree/master/documentation)
 
