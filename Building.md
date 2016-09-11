@@ -1,25 +1,28 @@
+# Read first
+GitHub will offer you the download options "Source code (zip)" and "Source code (tar.gz)". These are copies of the source, as-is, in the git repository and not suited for distribution. Instead it is highly recommend to use the provided [source distribution package](Building#source-distribution-package), which contains all the necessary dependencies.
+
 # Introduction
 The libodraw source code can be build with different compilers:
 
-* Using GNU Compiler Collection (GCC)
-  * Using Cygwin
-* Using Minimalist GNU for Windows (MinGW)
-* Using Microsoft Visual Studio
+* [Using GNU Compiler Collection (GCC)](Building#using-gnu-compiler-collection-gcc)
+  * [Using Cygwin](Building#cygwin)
+* [Using Minimalist GNU for Windows (MinGW)](Building#using-minimalist-gnu-for-windows-mingw)
+* [Using Microsoft Visual Studio](Building#using-microsoft-visual-studio)
 
 Or directly packaged with different package managers:
 
-* Using Debian package tools (DEB)
-* Using RedHat package tools (RPM)
-* Using Mac OS X pkgbuild
+* [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
+* [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
+* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
 
 # Getting the source
-## Source package
-To retrieve the source package go to the [downloads](https://github.com/libyal/libodraw/releases) page and download the file named:
+## Source distribution package
+To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libodraw/releases) page and download the file named:
 ```
 libodraw-alpha-<version>.tar.gz
 ```
 
-To extract the source package run:
+To extract the source distribution package run:
 ```
 tar xfv libodraw-alpha-<version>.tar.gz
 ```
@@ -32,7 +35,7 @@ libodraw-<version>
 ## Git
 **Note that the git repository holds the development version of the source code.**
 
-**If you are not developing it is recommended that you download a source package instead.**
+**If you are not developing it is recommended that you download a source distribution package instead.**
 
 To retrieve the source from the git repository make sure to install:
 
@@ -56,6 +59,12 @@ cd libodraw/
 ```
 
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
+
+### Debian/Ubuntu
+On Debian based Linux distributions such as Ubuntu install the following packages:
+```
+sudo apt install autoconf automake autopoint libtool pkg-config
+```
 
 ### Mac OS X
 On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
@@ -434,17 +443,17 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK"
 
-If you've Cygwin installed on your Visual Studio build machine you can try
-running one of the following scripts to add the x64 settings for you:
+If you've Python installed on your Visual Studio build machine you can try
+running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+to convert the Visual Studio 2008 solution files to 2010 format and add the x64
+settings for you.
+
 ```
-sh msvscpp/scripts/vs2008_x64.sh
+msvscpp-convert.py --to 2010 msvscpp\libcstring.sln
 ```
 
-Make sure to convert the solution first from 2008 to 2010.
-```
-sh msvscpp/scripts/vs2010_x64.sh
-```
-
+This will create a subdirectory named vs2010 which contains the Visual Studio
+2010 solution files.
 # Using Debian package tools (DEB)
 
 To build libodraw using the Debian package tools make sure you have the following packages installed:
@@ -497,12 +506,12 @@ To install, e.g. the library:
 sudo rpm -ivh libodraw-<version>-1.<arch>.rpm
 ```
 
-# Mac OS X package
+# Using Mac OS X pkgbuild
 pkgbuild can be used to create a Mac OS X package.
 
 The following instructions show how to build libodraw.pkg and libodraw.dmg from the command line.
 
-First build libodraw with Python-bindings:
+First build libodraw:
 ```
 ./configure --prefix=/usr
 make
