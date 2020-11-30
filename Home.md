@@ -8,7 +8,6 @@ Project information:
 Planned:
 
 * Multi-threading support
-* Python 3 support
 
 For more information see:
 
