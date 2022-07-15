@@ -13,5 +13,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libodraw/wiki/Building)
 * [Downloads](https://github.com/libyal/libodraw/releases)
-* [Documentation](https://github.com/libyal/libodraw/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libodraw/tree/main/documentation)
 
